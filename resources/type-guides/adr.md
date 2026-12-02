@@ -25,9 +25,9 @@ decision is not. The **Outcome** section is the one place reserved for later wri
   why and the what: what replaces it — a reference to the new ADR, or the technology
   change)
 - **Consequences** (what becomes easier, what becomes harder)
-- **Alternatives considered** — for each rejected option, keep its pros as well as why it
-  lost, so a future revisit knows exactly what was given up. Short is a feature: half a
-  page is a good ADR.
+- **Alternatives considered** — the options actually discussed, none added to fill the
+  section. For each, keep its pros as well as why it lost, so a future revisit knows
+  exactly what was given up. Short is a feature: half a page is a good ADR.
 
 ## Lifecycle
 

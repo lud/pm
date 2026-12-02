@@ -32,7 +32,12 @@ branch on status:
 - **Active:** establish where reality stands relative to the document:
   - Check the codebase against what the document describes. If the work
     appears complete, say so and ask for confirmation to mark it done. If it
-    is partially done, summarize what remains and continue the work.
+    is partially done, summarize what remains. Continue the work only when
+    the user asked to work on this document; otherwise wait for them to say
+    go.
+  - Lead with what can be built now: the parts with no pending decision.
+    Bring up the document's pending decisions after that, and only the ones
+    blocking the next part.
   - Check children (`pm show <id>`): when active children exist, propose
     descending into the most advanced one (set it as current) rather than
     working the parent directly.

@@ -195,8 +195,23 @@ command never changes the current document.
   interactive prompt meant for humans. With it, ambiguities are warned and
   left untouched for you to resolve with `pm edit`.
 
+## What goes into documents
+
+Documents hold what the user stated or approved. Do not add requirements,
+scope items, constraints, out-of-scope lists, alternatives, or follow-up ideas
+the user did not raise. When something the work cannot proceed without is
+unknown, ask the user; never make it up. An idea of your own gets at most one
+line in chat, never a place in a document or a question the user must answer.
+When the user asks what you would do, propose freely, and write down only
+what they accept. Type guides refine this per type (specs sort their unknowns
+into decisions needed and checks after building).
+
 ## When implementing documents
 
+- **Take the minimal, easiest-to-change solution** for every choice the
+  document leaves open below its own level: the least code, no new dependency
+  or abstraction, nothing else in the system coming to rely on it. A choice
+  that would shape behavior, scope, or a contract goes to the user instead.
 - **Don't repeat spec content as code comments.** The pm document is the
   spec — duplicating its requirements, acceptance criteria, or descriptions
   as comments above the implementing code adds noise and drifts out of sync.

@@ -40,7 +40,7 @@ wasn't discussed.
 - **Technology candidates** — specific libraries, protocols, services, or
   patterns that were mentioned. List them as candidates to evaluate, not
   choices.
-- **Concerns** — risks, trade-offs, or doubts raised by the user or by you.
+- **Concerns** — risks, trade-offs, or doubts the user raised or took up.
   Things like "this might be overkill", "adds a dependency", "latency impact".
 - **Scope boundaries** — what's explicitly out of scope or not needed right
   away.
@@ -100,6 +100,10 @@ before an edit) and write the structured content using this template:
 ## Affected areas
 
 {files, modules, systems}
+
+## Rejected alternatives
+
+{approaches dismissed in the conversation, each with the reason}
 
 ## Priority
 

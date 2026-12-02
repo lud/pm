@@ -4,9 +4,8 @@ description:
   Session bootstrap for projects managed with `pm`. Load the pm-guide skill,
   check project status, resume work on the current document, or find the next
   thing to do. Use this whenever the user asks where work stands, what to do
-  next, to continue work, to resume a session, for project status, or invokes
-  /pm-hello. Also use it when the user describes specific work they want to do
-  to check whether it is already tracked.
+  next, to continue work, to resume a session, for project status, mentions a
+  pm document ID, or invokes /pm-hello.
 user-invocable: true
 ---
 
@@ -36,8 +35,14 @@ Read [resume-work.md](resume-work.md) and follow its steps.
 
 ## Mode B — Specific work described
 
-Use this when the user describes a concrete piece of work they want to do and
-you need to find out whether it is already tracked.
+Use this when the arguments of `/pm-hello` (or the user's message, when the
+skill loaded on its own) describe a concrete piece of work.
+
+**A document ID is given** (e.g. "let's implement spec 123"): skip the search.
+Run `pm show <id>`, set it as current with `pm current <id>`, and continue
+with Step 2 of [resume-work.md](resume-work.md).
+
+Otherwise, find out whether the work is already tracked.
 
 ### 1 — Search existing documents
 
@@ -79,7 +84,7 @@ each point, and let the user decide.
 In all creation cases, read the created file with your file read tool and
 write its body following the guide. When several documents are created at
 once, create them all, then fill them one by one; none stays empty at the end
-of the session. The body records what the user agreed to; anything else is
-written as a proposal or an open question. Set it as current
+of the session. The body records what the user stated or agreed to; anything
+else stays out of the document. Set it as current
 with `pm current <id>` only when the user is starting that work now — documents
 prepared for later stay uncurrent.

@@ -16,23 +16,54 @@ way, the bulk of the document is how it is built.
 
 ## The user makes the calls
 
-A spec records decisions. When writing one, a choice the user has not made is a proposal:
-bring it to them with your reasoning and a recommendation, and write it into the design
-only once they agree. Points still open go under **Open questions** until they are
-settled.
+A spec records what the user stated or approved. Behavior, scope, and contracts the user
+has not settled are theirs to decide: ask, with your reasoning and a recommendation when
+useful, and write the answer into the design once they agree. Never fill the gap with an
+answer of your own, and never add requirements, constraints, or extensions they did not
+raise.
+
+Implementation below the spec's level still takes choices the user will not make. There,
+take the minimal solution that is easiest to change: the least code, no new dependency or
+abstraction, nothing else in the system coming to rely on it. It enters the spec only
+when it becomes a contract.
+
+## Sort the unknowns
+
+Sort each unknown as it comes up:
+
+- **Needs the user**: the spec cannot be built correctly without the answer (product
+  behavior, a public contract, data that would be hard to migrate). Ask now. While
+  unanswered, it sits under **Decisions needed**, naming the part it blocks.
+- **Answered by building**: performance, security hardening, edge cases, ergonomics, how
+  a dependency really behaves. Do not ask. When the concern is concrete, write it under
+  **Check after building** with the measurement or test that settles it; otherwise leave
+  it out.
+- **Not asked for**: extensions, generalizations, follow-up ideas. Keep them out of the
+  document and out of the questions; at most one line in chat. When the user asks what
+  you would do, propose freely, and write down only what they accept.
+
+## Build what is ready
+
+A spec does not wait for every question to be settled. Parts with no pending decision are
+ready to build; when there are several parts, order them in a **Build order** checklist.
+After each round of discussion, say which parts are ready and offer to build them before
+raising anything new. When an answer is cheaper to observe than to argue, build the
+smallest version and look.
 
 ## The right altitude
 
 Describe behavior, contracts, and constraints: the things a reader cannot recover from the
-code alone. Why this shape, what is out of scope, what must not break. Include code only
-when the exact form is the contract (a schema, a wire format, a public API signature).
-Remove any section that restates what the code obviously says.
+code alone. Why this shape, what must not break. **Out of scope** lists what the user
+excluded, nothing else. Include code only when the exact form is the contract (a schema,
+a wire format, a public API signature). Remove any section that restates what the code
+obviously says.
 
 ## Structure
 
-Most specs use some of: **Goal**, **Context**, **Design** (or **Approach**), **Out of
-scope**, **Acceptance criteria** (or **Verification**). Use the ones the work needs. An
-empty heading is worse than no heading.
+Most specs use some of: **Goal**, **Context**, **Design** (or **Approach**), **Build
+order**, **Decisions needed**, **Check after building**, **Out of scope**, **Acceptance
+criteria** (or **Verification**). Use the ones the work needs. An empty heading is worse
+than no heading.
 
 ## One spec, one problem
 
@@ -50,20 +81,18 @@ on another spec or feature.
 ## Keep it current, not historical
 
 Rewrite the spec in place. Git is the history: no dated change notes, no strikethrough, no
-progress journal. A reader must be able to take the whole document as presently true. A
-rejected approach deserves an ADR only when the choice has a cost worth remembering;
-otherwise drop it.
+progress journal. A reader must be able to take the whole document as presently true: a
+settled decision leaves **Decisions needed** and joins the design. A rejected approach
+deserves an ADR only when the choice has a cost worth remembering; otherwise drop it.
 
 ## Check it against the codebase before you stop
 
-Before ending the writing session, read the spec against what it will be built on: the
+Before ending the writing session, check once the facts the spec relies on: the
 dependencies as installed, the interfaces as they really behave, the surrounding code as
-it is really shaped. Look for assumptions that do not hold, sections that contradict each
-other once both must be satisfied, steps that would need an awkward or unsafe construct,
-and work that belongs in another document. When several small findings trace back to one
-construct, name that construct and propose a remodel rather than patching each symptom.
-Report what you find to the user and rework the spec. Surprises during implementation are
-still normal; this pass removes the ones that were visible in advance.
+it is really shaped. Raise only what would stop the build or make it unsafe. When several
+findings trace back to one construct, name that construct and propose a remodel rather
+than patching each symptom. Do not run the check again on your own rework: what the code
+still has to reveal, building it will.
 
 ## When the code diverges, the spec moves
 
@@ -76,5 +105,7 @@ no longer holds and let the user decide.
 ## Done means true
 
 Mark the spec done (`pm done <id>`) when the code matches it, after a final pass over
-every section. Once done, the spec is a snapshot of what shipped: later work does not
-back-port changes into it. To pick the area up again, write a new spec or reopen this one.
+every section, once each **Check after building** item has been run (its outcome folded
+into the design) or dropped by the user. Once done, the spec is a snapshot of what
+shipped: later work does not back-port changes into it. To pick the area up again, write
+a new spec or reopen this one.
