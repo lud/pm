@@ -288,11 +288,11 @@ The [`skills/`](skills/) directory holds the agent skills, instruction files tha
 agents load to learn a tool:
 
 - **`pm-guide`** teaches the agent the commands and the workflow. It loads by itself in
-  projects that use pm.
+  projects that use pm. When you ask it to record something for later ("add a task for
+  that"), it creates a short placeholder document with status `idea` and goes back to the
+  work in progress.
 - **`/pm-hello`** starts a session: it resumes the current document, finds the next thing
   to do, or checks whether the work you describe is already tracked.
-- **`/pm-quick-feature`** saves an idea from the conversation as a feature document, for
-  later.
 
 The skills only describe plain CLI usage, so they work with any agent that can run shell
 commands. Install them per project instead of globally by dropping the `-g` flag from the

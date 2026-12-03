@@ -3,8 +3,9 @@ name: pm-guide
 description:
   Guide for using the `pm` project management CLI in any pm-managed project. Use
   this whenever you detect a `pm.json` file or when the user mentions project
-  documents, current work, project status, or project management, even if they
-  do not explicitly ask for `pm` help.
+  documents, current work, project status, or project management, or asks to
+  record an idea, task, or note for later, even if they do not explicitly ask
+  for `pm` help.
 user-invocable: true
 ---
 
@@ -153,6 +154,25 @@ sentence of intent, done condition, or origin. `pm tidy` (dry run) warns about
 every document whose body is still empty. If there is nothing to say
 beyond the title, the item belonged on a checklist in an existing document.
 Type guides may set a higher bar.
+
+## Capturing ideas for later
+
+When the user asks to record something for later ("note that in pm", "add a
+task for this", "we should track that"), create one placeholder document and
+return to the work in progress:
+
+- Use the type the user named; otherwise pick the closest type from `pm info`
+  without asking. Create it with `--status idea`.
+- Do not read or follow the type's guide: guides describe a document being
+  worked on, and this one is a placeholder.
+- Write a few lines: the idea, and what led to it (the constraint hit, the
+  work postponed, the bug noticed, the hardening deferred). Mention the
+  current document if there is one. Record what was said, nothing more: no
+  analysis, approaches, or open questions.
+- End the body with this line, verbatim:
+  `_Idea recorded for later. This document has not been worked on yet: develop it following its type guide before implementing it._`
+- Do not make it the current document. Report its ID and path in one line,
+  then resume.
 
 ## Typical workflow
 
