@@ -33,7 +33,8 @@ Sort each unknown as it comes up:
 
 - **Needs the user**: the spec cannot be built correctly without the answer (product
   behavior, a public contract, data that would be hard to migrate). Ask now. While
-  unanswered, it sits under **Decisions needed**, naming the part it blocks.
+  unanswered, it sits under **Decisions needed**, naming the part it blocks. Once the
+  user answers, move it into the design before acting on the answer.
 - **Answered by building**: performance, security hardening, edge cases, ergonomics, how
   a dependency really behaves. Do not ask. When the concern is concrete, write it under
   **Check after building** with the measurement or test that settles it; otherwise leave
