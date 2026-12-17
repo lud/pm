@@ -287,8 +287,8 @@ Run `pm <command> --help` for details.
 The [`skills/`](skills/) directory holds the agent skills, instruction files that coding
 agents load to learn a tool:
 
-- **`pm-guide`** teaches the agent the commands and the workflow. It loads by itself in
-  projects that use pm. When you ask it to record something for later ("add a task for
+- **`pm-guide`** teaches the agent the commands and the workflow. It loads by itself when
+  you talk about project documents, status, or what to do next. When you ask it to record something for later ("add a task for
   that"), it creates a short placeholder document with status `idea` and goes back to the
   work in progress.
 - **`/pm-hello`** starts a session: it resumes the current document, finds the next thing

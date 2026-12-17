@@ -1,11 +1,13 @@
 ---
 name: pm-guide
 description:
-  Must-read when working with the `pm` project management CLI in any pm-managed
-  project. Use this whenever you detect a `pm.json` file or when the user
-  mentions project documents, current work, project status, or project
-  management, or asks to record an idea, task, or note for later, even if they
-  do not explicitly ask for `pm` help.
+  Must-read before running a `pm` command or working on pm documents (specs,
+  features, tasks, notes). Use this when the user mentions project documents, a
+  pm document ID, current work, project status, or what to do next, or asks to
+  record an idea, task, or note for later, even if they do not explicitly ask
+  for `pm` help. The presence of a `pm.json` file alone is no reason to load
+  it: coding, review, or test work that does not involve pm documents does not
+  need it.
 user-invocable: true
 ---
 
