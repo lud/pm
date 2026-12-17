@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs"
+import { readFileSync, rmSync } from "node:fs"
 import { join } from "node:path"
 import { cli } from "cleye"
 import { afterEach, describe, expect, it, vi } from "vitest"
@@ -409,6 +409,55 @@ describe("edit command", () => {
         "status:blocked",
       ]),
     ).toThrow("Blocking node 999 not found")
+  })
+
+  it("aborts on invalid --blocked-by ID", () => {
+    setupMutableProject()
+
+    expect(() =>
+      cli({ name: "pm", commands: [editCommand] }, undefined, [
+        "edit",
+        "4",
+        "--blocked-by",
+        "abc",
+        "--set",
+        "status:blocked",
+      ]),
+    ).toThrow('Invalid document ID: "abc"')
+  })
+
+  it("aborts when --blocked-by is used on a document that does not exist", () => {
+    setupMutableProject()
+
+    expect(() =>
+      cli({ name: "pm", commands: [editCommand] }, undefined, [
+        "edit",
+        "999",
+        "--blocked-by",
+        "3",
+        "--set",
+        "status:blocked",
+      ]),
+    ).toThrow("Document 999 not found")
+  })
+
+  it("aborts with a readable error when --blocked-by is used and the documents directory is missing", () => {
+    const dir = setupMutableProject()
+    rmSync(join(dir, "docs"), { recursive: true })
+
+    expect(() =>
+      cli({ name: "pm", commands: [editCommand] }, undefined, [
+        "edit",
+        "4",
+        "--blocked-by",
+        "3",
+        "--set",
+        "status:blocked",
+      ]),
+    ).toThrow("Root directory not found")
+    expect(cliMod.abortError).toHaveBeenCalledWith(
+      expect.stringContaining("Root directory not found"),
+    )
   })
 
   it("renames file with --update-slug when title changes", () => {

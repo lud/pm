@@ -1,3 +1,5 @@
+import { rmSync } from "node:fs"
+import { join } from "node:path"
 import { cli } from "cleye"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { createTestProject } from "../lib/test-setup.js"
@@ -22,6 +24,17 @@ vi.mock("../lib/cli.js", async () => {
   }
 })
 
+vi.mock("../lib/fs-helpers.js", async () => {
+  const actual = (await vi.importActual("../lib/fs-helpers.js")) as Record<
+    string,
+    unknown
+  >
+  return {
+    ...actual,
+    readFileSyncOrThrow: vi.fn(actual.readFileSyncOrThrow as () => unknown),
+  }
+})
+
 vi.mock("../core/config.js", async () => {
   const actual = (await vi.importActual("../core/config.js")) as Record<
     string,
@@ -32,6 +45,7 @@ vi.mock("../core/config.js", async () => {
 
 import { loadProjectFrom } from "../core/config.js"
 import * as cliMod from "../lib/cli.js"
+import { readFileSyncOrThrow } from "../lib/fs-helpers.js"
 import { readCommand } from "./read.js"
 
 const testProject = createTestProject("read-cmd")
@@ -168,6 +182,32 @@ describe("read command", () => {
     expect(() =>
       cli({ name: "pm", commands: [readCommand] }, undefined, ["read", "10"]),
     ).toThrow("Node 10 is a group directory, not a document")
+    expect(cliMod.write).not.toHaveBeenCalled()
+  })
+
+  it("aborts with a readable error when the documents directory is missing", () => {
+    const { dir, project } = testProject.setup(BASIC_SETUP)
+    vi.spyOn(process, "cwd").mockReturnValue(dir)
+    vi.mocked(loadProjectFrom).mockReturnValue(project)
+    rmSync(join(dir, "docs"), { recursive: true })
+    expect(() =>
+      cli({ name: "pm", commands: [readCommand] }, undefined, ["read", "1"]),
+    ).toThrow("Root directory not found")
+    expect(cliMod.abortError).toHaveBeenCalledWith(
+      expect.stringContaining("Root directory not found"),
+    )
+  })
+
+  it("aborts with the read error when a listed document cannot be read", () => {
+    vi.mocked(readFileSyncOrThrow).mockImplementationOnce(() => {
+      throw new Error("Cannot read file: disk failure")
+    })
+    expect(() =>
+      cli({ name: "pm", commands: [readCommand] }, undefined, ["read", "1"]),
+    ).toThrow("Cannot read file: disk failure")
+    expect(cliMod.abortError).toHaveBeenCalledWith(
+      "Cannot read file: disk failure",
+    )
     expect(cliMod.write).not.toHaveBeenCalled()
   })
 })

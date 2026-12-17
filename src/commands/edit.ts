@@ -1,7 +1,7 @@
 import { command } from "cleye"
 import { findType } from "../core/config.js"
 import { touchCurrent } from "../core/current.js"
-import { editDocument, readDocument } from "../core/docs.js"
+import { editDocument } from "../core/docs.js"
 import { statusConfigFor } from "../core/list.js"
 import { findNodeById, type ScanResult, scanNodes } from "../core/nodes.js"
 import { formatDocRef, formatGroupRef, parseRefId } from "../core/refs.js"
@@ -90,12 +90,19 @@ export const editCommand = command(
         cli.abortError(`Invalid document ID: "${argv.flags["blocked-by"]}"`)
       }
 
-      // Require --set status:<blocked-status>
-      const doc = readDocument(project, id)
-      if (!doc) {
+      let scan: ScanResult
+      try {
+        scan = scanNodes(project)
+      } catch (err) {
+        cli.abortError((err as Error).message)
+      }
+
+      const doc = findNodeById(scan, id)
+      if (!doc || doc.kind !== "doc") {
         cli.abortError(`Document ${id} not found`)
       }
 
+      // Require --set status:<blocked-status>
       const statusValue = properties.status
       if (statusValue === undefined) {
         cli.abortError(
@@ -112,12 +119,6 @@ export const editCommand = command(
       }
 
       // Resolve the blocking node (doc or group) to a qualified ref
-      let scan: ScanResult
-      try {
-        scan = scanNodes(project)
-      } catch (err) {
-        cli.abortError((err as Error).message)
-      }
       const blockerNode = findNodeById(scan, blockedById)
       if (!blockerNode) {
         cli.abortError(`Blocking node ${blockedById} not found`)

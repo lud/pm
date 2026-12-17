@@ -24,6 +24,17 @@ vi.mock("../lib/cli.js", async () => {
   }
 })
 
+vi.mock("../core/tidy.js", async () => {
+  const actual = (await vi.importActual("../core/tidy.js")) as Record<
+    string,
+    unknown
+  >
+  return {
+    ...actual,
+    applyTidyPlan: vi.fn(actual.applyTidyPlan as () => unknown),
+  }
+})
+
 vi.mock("../core/config.js", async () => {
   const actual = (await vi.importActual("../core/config.js")) as Record<
     string,
@@ -33,6 +44,7 @@ vi.mock("../core/config.js", async () => {
 })
 
 import { loadProjectFrom } from "../core/config.js"
+import { applyTidyPlan } from "../core/tidy.js"
 import * as cliMod from "../lib/cli.js"
 import { tidyCommand } from "./tidy.js"
 
@@ -183,5 +195,24 @@ describe("tidy command", () => {
       .join("\n")
     expect(warnings).toMatch(/Legacy "doctypes"/)
     expect(warnings).toMatch(/ambiguous parent ref/)
+  })
+
+  it("aborts with the error when applying the plan fails", async () => {
+    setup({
+      pmJson: PM_JSON,
+      files: {
+        "docs/001.feat.core/001.feat.core.md": { title: "Core", status: "new" },
+      },
+    })
+    vi.mocked(applyTidyPlan).mockImplementationOnce(() => {
+      throw new Error("Cannot rename: permission denied")
+    })
+    await expect(run("--force")).rejects.toThrow(
+      "Cannot rename: permission denied",
+    )
+    expect(cliMod.abortError).toHaveBeenCalledWith(
+      "Cannot rename: permission denied",
+    )
+    expect(cliMod.success).not.toHaveBeenCalledWith("Tidy complete.")
   })
 })

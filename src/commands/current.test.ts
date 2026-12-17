@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs"
+import { existsSync, readFileSync, rmSync } from "node:fs"
 import { join } from "node:path"
 import { cli } from "cleye"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
@@ -123,6 +123,15 @@ describe("current command", () => {
   it("aborts on invalid ID", () => {
     setup({ pmJson: PM_JSON, files: BASIC_FILES })
     expect(() => run("nope")).toThrow(/Invalid document ID: "nope"/)
+  })
+
+  it("aborts with a readable error when the documents directory is missing", () => {
+    setup({ pmJson: PM_JSON, pmCurrent: 3, files: BASIC_FILES })
+    rmSync(join(dir, "docs"), { recursive: true })
+    expect(() => run()).toThrow("Root directory not found")
+    expect(cliMod.abortError).toHaveBeenCalledWith(
+      expect.stringContaining("Root directory not found"),
+    )
   })
 
   it("warns and clears when the current node does not exist", () => {
