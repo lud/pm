@@ -1,11 +1,11 @@
 ---
 name: pm-guide
 description:
-  Guide for using the `pm` project management CLI in any pm-managed project. Use
-  this whenever you detect a `pm.json` file or when the user mentions project
-  documents, current work, project status, or project management, or asks to
-  record an idea, task, or note for later, even if they do not explicitly ask
-  for `pm` help.
+  Must-read when working with the `pm` project management CLI in any pm-managed
+  project. Use this whenever you detect a `pm.json` file or when the user
+  mentions project documents, current work, project status, or project
+  management, or asks to record an idea, task, or note for later, even if they
+  do not explicitly ask for `pm` help.
 user-invocable: true
 ---
 
