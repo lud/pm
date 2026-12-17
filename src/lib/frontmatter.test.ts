@@ -44,6 +44,19 @@ describe("parseFrontmatter", () => {
     expect(result.data.parent).toBe(2)
   })
 
+  it("drops a non-string status", () => {
+    const result = parseFrontmatter("---\ntitle: T\nstatus: 3\n---\n")
+    expect(result.data).toEqual({ title: "T" })
+  })
+
+  it("keeps string parents and drops parents that are neither string nor number", () => {
+    expect(parseFrontmatter("---\nparent: 1.feat.a\n---\n").data.parent).toBe(
+      "1.feat.a",
+    )
+    expect(parseFrontmatter("---\nparent: [1, 2]\n---\n").data).toEqual({})
+    expect(parseFrontmatter("---\nparent:\n  a: 1\n---\n").data).toEqual({})
+  })
+
   it("throws when the frontmatter is not a YAML mapping", () => {
     expect(() => parseFrontmatter("---\njust a string\n---\n")).toThrow(
       /not a YAML mapping/,

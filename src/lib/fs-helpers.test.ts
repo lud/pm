@@ -6,6 +6,7 @@ import {
   readdirSyncOrThrow,
   readFileSyncOrThrow,
   renameSyncOrThrow,
+  rmdirSyncOrThrow,
   writeFileSyncOrThrow,
 } from "./fs-helpers.js"
 import { createTestWorkspace } from "./test-workspace.js"
@@ -28,6 +29,14 @@ describe("success paths", () => {
     renameSyncOrThrow(join(dir, "a.txt"), join(dir, "b.txt"))
     expect(readdirSyncOrThrow(dir)).toEqual(["b.txt"])
   })
+
+  it("removes an empty directory", () => {
+    const dir = workspace.dir("rmdir-ok")
+    const sub = join(dir, "sub")
+    mkdirSyncOrThrow(sub)
+    rmdirSyncOrThrow(sub)
+    expect(readdirSyncOrThrow(dir)).toEqual([])
+  })
 })
 
 describe("error paths", () => {
@@ -49,5 +58,42 @@ describe("error paths", () => {
   it("maps EISDIR to a readable message", () => {
     const dir = workspace.dir("eisdir")
     expect(() => readFileSyncOrThrow(dir, "utf-8")).toThrow(/is a directory/)
+  })
+
+  it("maps ENOTDIR to a readable message", () => {
+    const dir = workspace.dir("enotdir")
+    const file = join(dir, "f.txt")
+    writeFileSync(file, "x")
+    expect(() => readdirSyncOrThrow(file)).toThrow(/not a directory/)
+  })
+
+  it("maps EEXIST to a readable message", () => {
+    const dir = workspace.dir("eexist")
+    expect(() => mkdirSyncOrThrow(dir)).toThrow(/already exists/)
+  })
+
+  it("falls back to a generic message for other error codes", () => {
+    const dir = workspace.dir("generic")
+    const sub = join(dir, "sub")
+    mkdirSyncOrThrow(sub)
+    expect(() => renameSyncOrThrow(dir, join(sub, "inner"))).toThrow(
+      /rename: failed:/,
+    )
+  })
+
+  it("reports write failures", () => {
+    const dir = workspace.dir("write-fail")
+    expect(() =>
+      writeFileSyncOrThrow(join(dir, "missing", "a.txt"), "x"),
+    ).toThrow(/write file: not found/)
+  })
+
+  it("reports directory removal failures", () => {
+    const dir = workspace.dir("rmdir-fail")
+    writeFileSync(join(dir, "a.txt"), "a")
+    expect(() => rmdirSyncOrThrow(dir)).toThrow(/remove directory: failed/)
+    expect(() => rmdirSyncOrThrow(join(dir, "nope"))).toThrow(
+      /remove directory: not found/,
+    )
   })
 })

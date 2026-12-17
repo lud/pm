@@ -5,10 +5,5 @@ report = "coverage/lcov.info"
 coverage_command = "flock .coverage.lock npx vitest run --coverage"
 +++
 
-src/lib/frontmatter.ts:23 bacf6a8121b3 Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
-src/lib/frontmatter.ts:30 89691f795fdf Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
-src/lib/fs-helpers.ts:24-26 08e4a7af18eb Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
-src/lib/fs-helpers.ts:30-32 d2cbb22a2aaa Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
-src/lib/fs-helpers.ts:96 d1d50ab16ccd Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
-src/lib/fs-helpers.ts:114 6cab2dd1831b Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
-src/main.ts:46-50 86d6acda804b Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
+src/lib/fs-helpers.ts:24 5b01e5d5b4c4 EACCES needs a path the test user cannot read, which root can still read; covering it reliably means mocking node:fs, not done for one message line
+src/main.ts:46-50 86d6acda804b Top-level argv dispatch of the entry script (unknown command, default command); main.test.ts covers the import with cleye mocked, these branches are left to manual runs
