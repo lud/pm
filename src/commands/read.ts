@@ -1,6 +1,5 @@
 import { basename } from "node:path"
 import { command } from "cleye"
-import { loadProjectFrom, type ResolvedProject } from "../core/config.js"
 import {
   type DocNode,
   findNodeById,
@@ -11,6 +10,7 @@ import { parseRefId } from "../core/refs.js"
 import * as cli from "../lib/cli.js"
 import { formatContentSeparator } from "../lib/format.js"
 import { readFileSyncOrThrow } from "../lib/fs-helpers.js"
+import { loadProjectOrAbort } from "./load-project.js"
 
 export const readCommand = command(
   {
@@ -18,12 +18,7 @@ export const readCommand = command(
     parameters: ["<id...>"],
   },
   (argv) => {
-    let project: ResolvedProject
-    try {
-      project = loadProjectFrom(process.cwd())
-    } catch (err) {
-      cli.abortError((err as Error).message)
-    }
+    const project = loadProjectOrAbort(process.cwd())
 
     const raws = argv._.id as string[]
 

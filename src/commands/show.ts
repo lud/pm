@@ -1,15 +1,12 @@
 import { command } from "cleye"
-import {
-  findType,
-  loadProjectFrom,
-  type ResolvedProject,
-} from "../core/config.js"
+import { findType, type ResolvedProject } from "../core/config.js"
 import type { DocInfo, ParentChainEntry, ShowResult } from "../core/docs.js"
 import { showNode } from "../core/docs.js"
 import type { GroupNode } from "../core/nodes.js"
 import { parseRefId } from "../core/refs.js"
 import * as cli from "../lib/cli.js"
 import { formatPath } from "../lib/format.js"
+import { loadProjectOrAbort } from "./load-project.js"
 
 export const showCommand = command(
   {
@@ -17,12 +14,7 @@ export const showCommand = command(
     parameters: ["<id>"],
   },
   (argv) => {
-    let project: ResolvedProject
-    try {
-      project = loadProjectFrom(process.cwd())
-    } catch (err) {
-      cli.abortError((err as Error).message)
-    }
+    const project = loadProjectOrAbort(process.cwd())
     const id = parseRefId(argv._.id)
     if (id === null) {
       cli.abortError(`Invalid document ID: "${argv._.id}"`)

@@ -1,5 +1,4 @@
 import { command } from "cleye"
-import { loadProjectFrom, type ResolvedProject } from "../core/config.js"
 import {
   clearCurrentId,
   getCurrentId,
@@ -9,6 +8,7 @@ import {
 import { type ShowResult, showNode } from "../core/docs.js"
 import { parseRefId } from "../core/refs.js"
 import * as cli from "../lib/cli.js"
+import { loadProjectOrAbort } from "./load-project.js"
 import { displayShowResult } from "./show.js"
 
 export const currentCommand = command(
@@ -17,12 +17,7 @@ export const currentCommand = command(
     parameters: ["[id]"],
   },
   (argv) => {
-    let project: ResolvedProject
-    try {
-      project = loadProjectFrom(process.cwd())
-    } catch (err) {
-      cli.abortError((err as Error).message)
-    }
+    const project = loadProjectOrAbort(process.cwd())
 
     let id: number | null
 

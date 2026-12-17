@@ -1,10 +1,11 @@
 import { command } from "cleye"
 import table from "text-table"
-import { loadProjectFrom, type ResolvedProject } from "../core/config.js"
+import type { ResolvedProject } from "../core/config.js"
 import { getCurrentId } from "../core/current.js"
 import { showNode } from "../core/docs.js"
 import { getStatusSummary, type StatusSummary } from "../core/list.js"
 import * as cli from "../lib/cli.js"
+import { loadProjectOrAbort } from "./load-project.js"
 import { displayShowResult } from "./show.js"
 
 function formatStatusMarker(s: {
@@ -71,12 +72,7 @@ export const statusCommand = command(
     name: "status",
   },
   () => {
-    let project: ResolvedProject
-    try {
-      project = loadProjectFrom(process.cwd())
-    } catch (err) {
-      cli.abortError((err as Error).message)
-    }
+    const project = loadProjectOrAbort(process.cwd())
     runStatusDisplay(project)
   },
 )

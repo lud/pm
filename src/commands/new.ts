@@ -1,6 +1,5 @@
 import { execSync } from "node:child_process"
 import { command } from "cleye"
-import { loadProjectFrom, type ResolvedProject } from "../core/config.js"
 import { touchCurrent } from "../core/current.js"
 import { createDocument } from "../core/docs.js"
 import { resolveGuide } from "../core/guides.js"
@@ -13,6 +12,7 @@ import {
   type PropertyValue,
   parsePropertyFlag,
 } from "../lib/properties.js"
+import { loadProjectOrAbort } from "./load-project.js"
 
 const RESERVED_NEW_PROPERTIES: Record<string, (s: PropertyValue) => string> = {
   id: () => "id is automatically generated",
@@ -49,12 +49,7 @@ export const newCommand = command(
     },
   },
   (argv) => {
-    let project: ResolvedProject
-    try {
-      project = loadProjectFrom(process.cwd())
-    } catch (err) {
-      cli.abortError((err as Error).message)
-    }
+    const project = loadProjectOrAbort(process.cwd())
 
     const typeName = argv._.type
     const titleParts = argv._.title as unknown as string[]

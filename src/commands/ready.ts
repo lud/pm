@@ -1,8 +1,8 @@
 import { command } from "cleye"
-import { loadProjectFrom, type ResolvedProject } from "../core/config.js"
 import { getCurrentId } from "../core/current.js"
 import { buildReadyTree, type ReadyResult } from "../core/ready.js"
 import * as cli from "../lib/cli.js"
+import { loadProjectOrAbort } from "./load-project.js"
 
 const flags = {
   withBlocked: {
@@ -13,12 +13,7 @@ const flags = {
 } as const
 
 function runReady(argv: { flags: { withBlocked: boolean } }): void {
-  let project: ResolvedProject
-  try {
-    project = loadProjectFrom(process.cwd())
-  } catch (err) {
-    cli.abortError((err as Error).message)
-  }
+  const project = loadProjectOrAbort(process.cwd())
 
   const currentId = getCurrentId(project.projectDir)
 

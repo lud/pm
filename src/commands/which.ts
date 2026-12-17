@@ -1,9 +1,9 @@
 import { command } from "cleye"
-import { loadProjectFrom, type ResolvedProject } from "../core/config.js"
 import { findNodeById, type ScanResult, scanNodes } from "../core/nodes.js"
 import { parseRefId } from "../core/refs.js"
 import * as cli from "../lib/cli.js"
 import { formatPath } from "../lib/format.js"
+import { loadProjectOrAbort } from "./load-project.js"
 
 export const whichCommand = command(
   {
@@ -12,12 +12,7 @@ export const whichCommand = command(
   (argv) => {
     const cwd = process.cwd()
 
-    let project: ResolvedProject
-    try {
-      project = loadProjectFrom(cwd)
-    } catch (err) {
-      cli.abortError((err as Error).message)
-    }
+    const project = loadProjectOrAbort(cwd)
 
     const ids = argv._ as string[]
 

@@ -1,6 +1,5 @@
 import { search } from "@inquirer/prompts"
 import { command } from "cleye"
-import { loadProjectFrom, type ResolvedProject } from "../core/config.js"
 import type { DocInfo } from "../core/docs.js"
 import type { Node } from "../core/nodes.js"
 import {
@@ -11,6 +10,7 @@ import {
 } from "../core/tidy.js"
 import * as cli from "../lib/cli.js"
 import { formatPath } from "../lib/format.js"
+import { loadProjectOrAbort } from "./load-project.js"
 
 export const tidyCommand = command(
   {
@@ -31,12 +31,7 @@ export const tidyCommand = command(
     },
   },
   async (argv) => {
-    let project: ResolvedProject
-    try {
-      project = loadProjectFrom(process.cwd())
-    } catch (err) {
-      cli.abortError((err as Error).message)
-    }
+    const project = loadProjectOrAbort(process.cwd())
 
     for (const warning of project.warnings) {
       cli.warning(warning)
