@@ -2,7 +2,7 @@
 version = 1
 format = "lcov"
 report = "coverage/lcov.info"
-coverage_command = "npx vitest run --coverage"
+coverage_command = "flock .coverage.lock npx vitest run --coverage"
 +++
 
 src/commands/blocked.ts:25 650b789be1a5 Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly

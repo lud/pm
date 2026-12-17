@@ -3,3 +3,4 @@ dist/
 .pm.current
 /coverage/
 .stir/
+.coverage.lock
