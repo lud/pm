@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
+import { beforeEach, describe, expect, it, vi } from "vitest"
 import { createTestProject } from "../lib/test-setup.js"
 import { createTestWorkspace } from "../lib/test-workspace.js"
 
@@ -23,12 +23,7 @@ const workspace = createTestWorkspace("load-project-empty")
 
 describe("loadProjectOrAbort", () => {
   beforeEach(() => {
-    vi.stubEnv("PMFILE", "")
     vi.mocked(cli.abortError).mockClear()
-  })
-
-  afterEach(() => {
-    vi.unstubAllEnvs()
   })
 
   it("returns the loaded project", () => {

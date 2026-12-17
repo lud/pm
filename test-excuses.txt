@@ -5,9 +5,6 @@ report = "coverage/lcov.info"
 coverage_command = "flock .coverage.lock npx vitest run --coverage"
 +++
 
-src/commands/init.ts:78-84 1608e4b28f5d Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
-src/commands/init.ts:93-98 a321eb1b5781 Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
-src/commands/tidy.ts:130-154 6cd5f714a480 Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
 src/core/docs.ts:308 2de8462c30b9 Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
 src/core/docs.ts:512 02b73290de80 Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
 src/core/tidy.ts:232 ffd47a9ef867 Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly

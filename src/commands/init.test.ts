@@ -5,6 +5,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { resolveConfig } from "../core/config.js"
 import { createTestWorkspace } from "../lib/test-workspace.js"
 
+vi.mock("@inquirer/prompts", () => ({ confirm: vi.fn(), input: vi.fn() }))
+
 vi.mock("../lib/cli.js", async () => {
   const actual = (await vi.importActual("../lib/cli.js")) as Record<
     string,
@@ -25,6 +27,7 @@ vi.mock("../lib/cli.js", async () => {
   }
 })
 
+import { confirm, input } from "@inquirer/prompts"
 import * as cliMod from "../lib/cli.js"
 import { initCommand } from "./init.js"
 
@@ -51,6 +54,8 @@ describe("init command (non-interactive)", () => {
   it("writes a clean v2 config, creates the directory and .gitignore", async () => {
     const dir = workspace.dir("fresh")
     await run(dir, "--directory", "context/pm")
+    expect(input).not.toHaveBeenCalled()
+    expect(confirm).not.toHaveBeenCalled()
 
     const configPath = join(dir, "pm.json")
     expect(existsSync(configPath)).toBe(true)
@@ -130,5 +135,66 @@ describe("init command (non-interactive)", () => {
       /--directory must not be empty/,
     )
     expect(existsSync(join(dir, "pm.json"))).toBe(false)
+  })
+})
+
+describe("init command (interactive)", () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
+
+  afterEach(() => {
+    vi.restoreAllMocks()
+  })
+
+  it("uses the trimmed answer of the directory prompt", async () => {
+    const dir = workspace.dir("interactive-answer")
+    vi.mocked(input).mockResolvedValueOnce("  docs  ")
+    await run(dir)
+
+    const raw = JSON.parse(readFileSync(join(dir, "pm.json"), "utf-8"))
+    expect(raw.directory).toBe("docs")
+    expect(existsSync(join(dir, "docs"))).toBe(true)
+    expect(confirm).not.toHaveBeenCalled()
+  })
+
+  it.each([
+    "",
+    "   ",
+  ])("falls back to the default directory for the answer %j", async (answer) => {
+    const dir = workspace.dir(`interactive-default-${answer.length}`)
+    vi.mocked(input).mockResolvedValueOnce(answer)
+    await run(dir)
+
+    const raw = JSON.parse(readFileSync(join(dir, "pm.json"), "utf-8"))
+    expect(raw.directory).toBe("context/pm")
+    expect(existsSync(join(dir, "context/pm"))).toBe(true)
+  })
+
+  it("aborts without writing pm.json when the nested project is declined", async () => {
+    const parent = workspace.dir("interactive-nested-no")
+    writeFileSync(join(parent, "pm.json"), JSON.stringify({ directory: "x" }))
+    const child = join(parent, "sub")
+    mkdirSync(child)
+    vi.mocked(confirm).mockResolvedValueOnce(false)
+    await run(child)
+
+    expect(cliMod.info).toHaveBeenCalledWith("Aborted")
+    expect(input).not.toHaveBeenCalled()
+    expect(existsSync(join(child, "pm.json"))).toBe(false)
+  })
+
+  it("creates the nested project when confirmed", async () => {
+    const parent = workspace.dir("interactive-nested-yes")
+    writeFileSync(join(parent, "pm.json"), JSON.stringify({ directory: "x" }))
+    const child = join(parent, "sub")
+    mkdirSync(child)
+    vi.mocked(confirm).mockResolvedValueOnce(true)
+    vi.mocked(input).mockResolvedValueOnce("docs")
+    await run(child)
+
+    expect(existsSync(join(child, "pm.json"))).toBe(true)
+    expect(existsSync(join(child, "docs"))).toBe(true)
+    expect(cliMod.success).toHaveBeenCalledWith("Project initialized")
   })
 })

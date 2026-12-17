@@ -1,8 +1,10 @@
-import { existsSync, writeFileSync } from "node:fs"
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 import { cli } from "cleye"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { createTestProject } from "../lib/test-setup.js"
+
+vi.mock("@inquirer/prompts", () => ({ search: vi.fn() }))
 
 vi.mock("../lib/cli.js", async () => {
   const actual = (await vi.importActual("../lib/cli.js")) as Record<
@@ -43,6 +45,7 @@ vi.mock("../core/config.js", async () => {
   return { ...actual, loadProjectFrom: vi.fn() }
 })
 
+import { search } from "@inquirer/prompts"
 import { loadProjectFrom } from "../core/config.js"
 import { applyTidyPlan } from "../core/tidy.js"
 import * as cliMod from "../lib/cli.js"
@@ -163,6 +166,7 @@ describe("tidy command", () => {
       },
     })
     await run("--force", "--no-interactive")
+    expect(search).not.toHaveBeenCalled()
     expect(cliMod.success).toHaveBeenCalledWith("Tidy complete.")
     const warnings = vi
       .mocked(cliMod.warning)
@@ -171,6 +175,81 @@ describe("tidy command", () => {
     expect(warnings).toMatch(/ambiguous parent ref/)
     // the duplicate was still renumbered; only the ambiguous ref was left
     expect(existsSync(join(dir, "docs/003.feat.beta.md"))).toBe(true)
+  })
+
+  describe("parent prompt", () => {
+    function setupAmbiguous() {
+      return setup({
+        pmJson: PM_JSON,
+        files: {
+          "docs/001.feat.alpha.md": { title: "Alpha", status: "new" },
+          "docs/001.task.beta.md": { title: "Beta", status: "new" },
+          "docs/002.task.child.md": {
+            parent: 1,
+            title: "Child",
+            status: "new",
+          },
+        },
+        dirs: ["docs/001.grp"],
+      })
+    }
+
+    function readChild(): string {
+      const file = readdirSync(join(dir, "docs"), {
+        recursive: true,
+        encoding: "utf-8",
+      }).find((f) => f.endsWith(".task.child.md"))
+      return readFileSync(join(dir, "docs", file as string), "utf-8")
+    }
+
+    function warningsOutput(): string {
+      return vi
+        .mocked(cliMod.warning)
+        .mock.calls.map((c) => c[0])
+        .join("\n")
+    }
+
+    it("rewrites the parent to the selected candidate", async () => {
+      setupAmbiguous()
+      vi.mocked(search).mockImplementationOnce(async (opts) => {
+        const choices = (await opts.source(undefined, {
+          signal: new AbortController().signal,
+        })) as { name: string; value: string }[]
+        return choices.find((c) => c.name.startsWith("feat"))?.value as string
+      })
+      await run("--force")
+
+      expect(warningsOutput()).toMatch(/has an ambiguous parent\./)
+      expect(cliMod.success).toHaveBeenCalledWith("Tidy complete.")
+      expect(readChild()).toMatch(/parent: \d+\.feat\.alpha/)
+    })
+
+    it("leaves the parent untouched when the prompt is cancelled", async () => {
+      setupAmbiguous()
+      vi.mocked(search).mockRejectedValueOnce(new Error("cancelled"))
+      await run("--force")
+
+      expect(warningsOutput()).toMatch(/ambiguous parent ref/)
+      expect(readChild()).toMatch(/parent: 1\n/)
+    })
+
+    it("offers named choices that can be filtered case-insensitively", async () => {
+      setupAmbiguous()
+      vi.mocked(search).mockRejectedValueOnce(new Error("cancelled"))
+      await run("--force")
+
+      const { source } = vi.mocked(search).mock.calls[0][0] as unknown as {
+        source: (input?: string) => { name: string; value: string }[]
+      }
+      expect(source().map((c) => c.name)).toEqual([
+        "feat 1 Alpha",
+        "task 1 Beta",
+        "group 1 grp",
+      ])
+      expect(source("ALPHA").map((c) => c.name)).toEqual(["feat 1 Alpha"])
+      expect(source("GRP").map((c) => c.name)).toEqual(["group 1 grp"])
+      expect(source("nothing")).toEqual([])
+    })
   })
 
   it("aborts before planning when a document's frontmatter cannot be parsed", async () => {
