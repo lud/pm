@@ -121,6 +121,19 @@ describe("tidy command", () => {
     )
   })
 
+  it("dry-run prints a rewritten depends list as an array", async () => {
+    setup({
+      pmJson: PM_JSON,
+      files: {
+        "docs/001.task.a.md": { title: "A", status: "new", depends: [2, 3] },
+        "docs/002.task.b.md": { title: "B", status: "new" },
+        "docs/003.task.c.md": { title: "C", status: "new" },
+      },
+    })
+    await run()
+    expect(allInfoOutput()).toMatch(/→ depends: \[002\.task\.b, 003\.task\.c\]/)
+  })
+
   it("applies the plan with --force", async () => {
     setup({
       pmJson: PM_JSON,

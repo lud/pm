@@ -92,6 +92,18 @@ describe("init command (non-interactive)", () => {
     )
   })
 
+  it("appends .pm.current to an existing .gitignore that lacks it", async () => {
+    const dir = workspace.dir("gitignore-append")
+    writeFileSync(join(dir, ".gitignore"), "node_modules\n")
+    await run(dir, "--directory", "docs")
+    const content = readFileSync(join(dir, ".gitignore"), "utf-8")
+    expect(content.startsWith("node_modules\n")).toBe(true)
+    expect(content.split("\n")).toContain(".pm.current")
+    expect(cliMod.success).toHaveBeenCalledWith(
+      "Added .pm.current to .gitignore",
+    )
+  })
+
   it("aborts when pm.json already exists", async () => {
     const dir = workspace.dir("existing")
     writeFileSync(join(dir, "pm.json"), "{}")

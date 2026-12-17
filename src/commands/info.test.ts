@@ -110,6 +110,24 @@ describe("info command", () => {
     })
   })
 
+  describe("with an absolute directory", () => {
+    it("prints the directory without a resolved path", () => {
+      vi.clearAllMocks()
+      const setup = testProject.setup({
+        pmJson: { directory: "docs" },
+        dirs: ["docs"],
+      })
+      const abs = join(setup.dir, "docs")
+      writeFileSync(
+        join(setup.dir, "pm.json"),
+        JSON.stringify({ directory: abs }),
+      )
+      vi.spyOn(process, "cwd").mockReturnValue(setup.dir)
+      run()
+      expect(infoLines()).toContain(`Directory: ${abs}`)
+    })
+  })
+
   describe("with no declared types", () => {
     beforeEach(() => {
       vi.clearAllMocks()

@@ -94,6 +94,18 @@ describe("status command", () => {
     expect(output).toContain("new")
   })
 
+  it("reports when the project has no documents", () => {
+    const { dir, project } = testProject.setup({
+      pmJson: PM_JSON,
+      dirs: ["docs"],
+    })
+    vi.spyOn(process, "cwd").mockReturnValue(dir)
+    vi.mocked(loadProjectFrom).mockReturnValue(project)
+
+    cli({ name: "pm", commands: [statusCommand] }, undefined, ["status"])
+    expect(infoLines()).toEqual(["No documents found."])
+  })
+
   it("shows the status breakdown with per-type done statuses", () => {
     const { dir, project } = testProject.setup({
       pmJson: PM_JSON,
