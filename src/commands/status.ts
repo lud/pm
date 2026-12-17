@@ -73,6 +73,10 @@ export const statusCommand = command(
   },
   () => {
     const project = loadProjectOrAbort(process.cwd())
-    runStatusDisplay(project)
+    try {
+      runStatusDisplay(project)
+    } catch (err) {
+      cli.abortError((err as Error).message)
+    }
   },
 )

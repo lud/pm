@@ -1,3 +1,5 @@
+import { rmSync } from "node:fs"
+import { join } from "node:path"
 import { cli } from "cleye"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { createTestProject } from "../lib/test-setup.js"
@@ -204,5 +206,22 @@ describe("status command", () => {
 
     cli({ name: "pm", commands: [statusCommand] }, undefined, ["status"])
     expect(warningLines().join("\n")).toContain("Current document 99 not found")
+  })
+
+  it("aborts with a readable error when the documents directory is missing", () => {
+    const { dir, project } = testProject.setup({
+      pmJson: PM_JSON,
+      files: {},
+    })
+    rmSync(join(dir, "docs"), { recursive: true, force: true })
+    vi.spyOn(process, "cwd").mockReturnValue(dir)
+    vi.mocked(loadProjectFrom).mockReturnValue(project)
+
+    expect(() =>
+      cli({ name: "pm", commands: [statusCommand] }, undefined, ["status"]),
+    ).toThrow()
+    expect(cliMod.abortError).toHaveBeenCalledWith(
+      expect.stringContaining("Root directory not found"),
+    )
   })
 })
