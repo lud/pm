@@ -16,9 +16,6 @@ vi.mock("../lib/cli.js", async () => {
     error: vi.fn(),
     success: vi.fn(),
     debug: vi.fn(),
-    abort: vi.fn(() => {
-      throw new Error("abort")
-    }),
     abortError: vi.fn((msg: string) => {
       throw new Error(msg)
     }),

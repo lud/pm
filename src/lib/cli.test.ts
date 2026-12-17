@@ -1,8 +1,12 @@
-import { beforeEach, describe, expect, it, vi } from "vitest"
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 // Capture stdout writes
 let output: string[]
 const _originalWrite = process.stdout.write
+
+afterEach(() => {
+  vi.restoreAllMocks()
+})
 
 beforeEach(() => {
   output = []
@@ -12,7 +16,16 @@ beforeEach(() => {
   })
 })
 
-import { debug, error, info, success, warning, write, writeln } from "./cli.js"
+import {
+  abortError,
+  debug,
+  error,
+  info,
+  success,
+  warning,
+  write,
+  writeln,
+} from "./cli.js"
 
 describe("output functions", () => {
   it("write outputs without newline", () => {
@@ -53,5 +66,24 @@ describe("output functions", () => {
   it("success outputs green text", () => {
     success("ok")
     expect(output[0]).toContain("ok")
+  })
+})
+
+describe("abortError", () => {
+  it("writes the message and exits with code 1 by default", () => {
+    const exit = vi.spyOn(process, "exit").mockImplementation((() => {
+      throw new Error("exit")
+    }) as never)
+    expect(() => abortError("boom")).toThrow("exit")
+    expect(output.join("")).toContain("boom")
+    expect(exit).toHaveBeenCalledWith(1)
+  })
+
+  it("exits with the given code", () => {
+    const exit = vi.spyOn(process, "exit").mockImplementation((() => {
+      throw new Error("exit")
+    }) as never)
+    expect(() => abortError("boom", 3)).toThrow("exit")
+    expect(exit).toHaveBeenCalledWith(3)
   })
 })

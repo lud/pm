@@ -121,20 +121,16 @@ export function resolveConfig(
   const projectDir = dirname(projectFile)
   const warnings: string[] = []
 
-  let config: ProjectConfig
-  try {
-    config = ProjectConfigSchema.parse(rawConfig)
-  } catch (err) {
-    if (err instanceof z.ZodError) {
-      const issues = err.issues.map(
-        (i) => `  ${i.path.join(".")}: ${i.message}`,
-      )
-      throw new Error(
-        `Invalid project config in ${projectFile}:\n${issues.join("\n")}`,
-      )
-    }
-    throw err
+  const parsed = ProjectConfigSchema.safeParse(rawConfig)
+  if (!parsed.success) {
+    const issues = parsed.error.issues.map(
+      (i) => `  ${i.path.join(".")}: ${i.message}`,
+    )
+    throw new Error(
+      `Invalid project config in ${projectFile}:\n${issues.join("\n")}`,
+    )
   }
+  const config: ProjectConfig = parsed.data
 
   // Root documents directory — required, no default
   if (config.directory === undefined || config.directory.trim() === "") {
@@ -241,10 +237,6 @@ function strictPassWarnings(
         if (LEGACY_TYPE_KEYS.has(key)) continue
         warnings.push(
           `Type "${String(issue.path[1])}": unknown key "${key}" (ignored)`,
-        )
-      } else {
-        warnings.push(
-          `Unknown key "${key}" at "${issue.path.join(".")}" in ${projectFile} (ignored)`,
         )
       }
     }

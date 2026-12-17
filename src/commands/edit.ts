@@ -65,7 +65,6 @@ export const editCommand = command(
       flags = (argv.flags.set ?? []).map((s) => parsePropertyFlag(s, "--set"))
     } catch (err) {
       cli.abortError((err as Error).message)
-      return
     }
 
     const properties = flagsToRecord(flags)
@@ -126,7 +125,6 @@ export const editCommand = command(
         scan = scanNodes(project)
       } catch (err) {
         cli.abortError((err as Error).message)
-        return
       }
       const blockerNode = findNodeById(scan, blockedById)
       if (!blockerNode) {
