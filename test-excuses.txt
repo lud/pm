@@ -5,16 +5,10 @@ report = "coverage/lcov.info"
 coverage_command = "flock .coverage.lock npx vitest run --coverage"
 +++
 
-src/core/docs.ts:308 2de8462c30b9 Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
-src/core/docs.ts:512 02b73290de80 Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
-src/core/tidy.ts:232 ffd47a9ef867 Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
-src/core/tidy.ts:294-299 449d4c030a31 Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
-src/core/tidy.ts:329 5cbdaa03794e Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
-src/core/tidy.ts:370 0d44a37fb990 Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
 src/lib/frontmatter.ts:23 bacf6a8121b3 Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
 src/lib/frontmatter.ts:30 89691f795fdf Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
 src/lib/fs-helpers.ts:24-26 08e4a7af18eb Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
 src/lib/fs-helpers.ts:30-32 d2cbb22a2aaa Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
 src/lib/fs-helpers.ts:96 d1d50ab16ccd Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
-src/lib/fs-helpers.ts:111-114 25c81e2e3fbd Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
+src/lib/fs-helpers.ts:114 6cab2dd1831b Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
 src/main.ts:46-50 86d6acda804b Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly

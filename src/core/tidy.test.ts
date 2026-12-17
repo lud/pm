@@ -357,6 +357,26 @@ describe("depends rewriting", () => {
     expect(combined).toMatch(/junk/)
   })
 
+  it("warns about an ambiguous depends entry and keeps it", async () => {
+    const { project, dir } = testProject.setup({
+      pmJson: PM_JSON,
+      files: {
+        "docs/001.task.alpha.md": { title: "Alpha", status: "new" },
+        "docs/001.task.beta.md": { title: "Beta", status: "new" },
+        "docs/002.task.main.md": {
+          title: "Main",
+          status: "new",
+          depends: [1],
+        },
+      },
+    })
+    const plan = await buildTidyPlan(project)
+    expect(editFor(plan, join(dir, "docs/002.task.main.md"))).toBeUndefined()
+    expect(plan.warnings.join("\n")).toMatch(
+      /ambiguous depends entry 1.*kept as-is/,
+    )
+  })
+
   it("follows renumbered targets using the slug hint", async () => {
     const { project, dir } = testProject.setup({
       pmJson: PM_JSON,
@@ -460,6 +480,74 @@ describe("adoption and placement", () => {
     expect(plan.edits).toEqual([])
     expect(plan.moves).toEqual([])
     expect(plan.warnings.join("\n")).toMatch(/99/)
+  })
+
+  it("leaves a doc with a malformed parent in place, with a warning", async () => {
+    const { project } = testProject.setup({
+      pmJson: PM_JSON,
+      files: {
+        "docs/010.stuff/002.task.odd.md": {
+          parent: "not a ref",
+          title: "Odd",
+          status: "new",
+        },
+      },
+    })
+    const plan = await buildTidyPlan(project)
+    expect(plan.edits).toEqual([])
+    expect(plan.moves).toEqual([])
+    expect(plan.warnings.join("\n")).toMatch(
+      /malformed parent ref "not a ref".*left untouched/,
+    )
+  })
+
+  it("keeps the slug of docs without a usable title", async () => {
+    const { project } = testProject.setup({
+      pmJson: PM_JSON,
+      files: {
+        "docs/001.feat.untitled.md": { status: "new" },
+        "docs/002.feat.symbols.md": { title: "!!!", status: "new" },
+        "docs/003.task.a.md": { parent: 1, title: "A", status: "new" },
+        "docs/004.task.b.md": { parent: 2, title: "B", status: "new" },
+      },
+    })
+    const plan = await buildTidyPlan(project)
+    expect(plan.moves).toEqual([])
+    expect(
+      editFor(plan, join(project.rootDir, "003.task.a.md"))?.updates.parent,
+    ).toBe("001.feat.untitled")
+    expect(
+      editFor(plan, join(project.rootDir, "004.task.b.md"))?.updates.parent,
+    ).toBe("002.feat.symbols")
+  })
+
+  it("terminates on a parent cycle, keeping the first doc in place", async () => {
+    const { project, dir } = testProject.setup({
+      pmJson: PM_JSON,
+      files: {
+        "docs/010.stuff/001.task.a.md": {
+          parent: "2.task.b",
+          title: "A",
+          status: "new",
+        },
+        "docs/011.other/002.task.b.md": {
+          parent: "1.task.a",
+          title: "B",
+          status: "new",
+        },
+      },
+    })
+    const plan = await buildTidyPlan(project)
+    expect(plan.moves.map((m) => [m.from, m.to])).toEqual([
+      [
+        join(dir, "docs/011.other/002.task.b.md"),
+        join(dir, "docs/010.stuff/002.task.b.md"),
+      ],
+    ])
+
+    applyTidyPlan(plan)
+    expect(existsSync(join(dir, "docs/010.stuff/001.task.a.md"))).toBe(true)
+    expect(existsSync(join(dir, "docs/010.stuff/002.task.b.md"))).toBe(true)
   })
 
   it("is a no-op on a clean v2 project", async () => {

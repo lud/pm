@@ -393,6 +393,40 @@ describe("editDocument", () => {
     expect(existsSync(join(dir, "docs", "002.task.old-name.md"))).toBe(false)
   })
 
+  it("returns the document untouched when no change is requested", () => {
+    const { project, dir } = testProject.setup({
+      pmJson: PM_JSON,
+      files: { "docs/001.feat.auth.md": { title: "Fresh", status: "new" } },
+    })
+    const path = join(dir, "docs", "001.feat.auth.md")
+    const before = readFileSync(path, "utf-8")
+
+    const { document, renamed } = editDocument(project, 1, {})
+
+    expect(document.id).toBe(1)
+    expect(document.path).toBe(path)
+    expect(renamed).toBeUndefined()
+    expect(readFileSync(path, "utf-8")).toBe(before)
+  })
+
+  it("updateSlug renames in place when the parent ref is malformed", () => {
+    const { project, dir } = testProject.setup({
+      pmJson: PM_JSON,
+      files: {
+        "docs/010.stuff/002.task.old-name.md": {
+          parent: "not a ref",
+          title: "Fresh Name",
+          status: "new",
+        },
+      },
+    })
+    const { renamed } = editDocument(project, 2, { updateSlug: true })
+    expect(renamed!.to).toBe(
+      join(dir, "docs", "010.stuff", "002.task.fresh-name.md"),
+    )
+    expect(existsSync(renamed!.to)).toBe(true)
+  })
+
   it("throws when the document does not exist", () => {
     const { project } = testProject.setup({ pmJson: PM_JSON, dirs: ["docs"] })
     expect(() => editDocument(project, 5, {})).toThrow(/Document 5 not found/)
