@@ -11,7 +11,6 @@ import {
   readdirSync as _readdirSync,
   readFileSync as _readFileSync,
   renameSync as _renameSync,
-  rmdirSync as _rmdirSync,
   writeFileSync as _writeFileSync,
 } from "node:fs"
 
@@ -104,13 +103,5 @@ export function renameSyncOrThrow(from: PathLike, to: PathLike): void {
     throw new Error(
       formatFsError("rename", `${String(from)} → ${String(to)}`, err),
     )
-  }
-}
-
-export function rmdirSyncOrThrow(path: PathLike): void {
-  try {
-    _rmdirSync(path)
-  } catch (err) {
-    throw new Error(formatFsError("remove directory", String(path), err))
   }
 }

@@ -5,4 +5,4 @@ report = "coverage/lcov.info"
 coverage_command = "flock .coverage.lock npx vitest run --coverage"
 +++
 
-src/lib/fs-helpers.ts:24 5b01e5d5b4c4 EACCES needs a path the test user cannot read, which root can still read; covering it reliably means mocking node:fs, not done for one message line
+src/lib/fs-helpers.ts:23 5b01e5d5b4c4 EACCES needs a path the test user cannot read, which root can still read; covering it reliably means mocking node:fs, not done for one message line

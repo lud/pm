@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, writeFileSync } from "node:fs"
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 import { describe, expect, it, vi } from "vitest"
 import { createTestProject } from "../lib/test-setup.js"
@@ -548,6 +548,25 @@ describe("adoption and placement", () => {
     applyTidyPlan(plan)
     expect(existsSync(join(dir, "docs/010.stuff/001.task.a.md"))).toBe(true)
     expect(existsSync(join(dir, "docs/010.stuff/002.task.b.md"))).toBe(true)
+    expect(existsSync(join(dir, "docs/011.other"))).toBe(true)
+  })
+
+  it("keeps a group directory that its last document was moved out of", async () => {
+    const { project, dir } = testProject.setup({
+      pmJson: PM_JSON,
+      files: {
+        "docs/001.feat.auth.md": { title: "Auth", status: "new" },
+        "docs/010.stuff/002.task.login.md": {
+          parent: "1.feat.auth",
+          title: "Login",
+          status: "new",
+        },
+      },
+    })
+    applyTidyPlan(await buildTidyPlan(project))
+
+    expect(existsSync(join(dir, "docs/002.task.login.md"))).toBe(true)
+    expect(readdirSync(join(dir, "docs/010.stuff"))).toEqual([])
   })
 
   it("is a no-op on a clean v2 project", async () => {

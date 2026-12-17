@@ -2,10 +2,8 @@ import { basename, dirname, join } from "node:path"
 import { setFrontmatterProperties } from "../lib/frontmatter.js"
 import {
   mkdirSyncOrThrow,
-  readdirSyncOrThrow,
   readFileSyncOrThrow,
   renameSyncOrThrow,
-  rmdirSyncOrThrow,
   writeFileSyncOrThrow,
 } from "../lib/fs-helpers.js"
 import type { ResolvedProject } from "./config.js"
@@ -57,7 +55,7 @@ import {
  *
  * Apply order: frontmatter edits (at current paths), then group dir
  *  renames, then doc moves (whose `from` paths already account for the
- *  renames), then empty source dirs are removed bottom-up.
+ *  renames).
  */
 
 // ---------------------------------------------------------------------------
@@ -455,24 +453,9 @@ export function applyTidyPlan(plan: TidyPlan): void {
     renameSyncOrThrow(rename.from, rename.to)
   }
 
-  const sourceDirs = new Set<string>()
   for (const move of plan.moves) {
-    sourceDirs.add(dirname(move.from))
     mkdirSyncOrThrow(dirname(move.to), { recursive: true })
     renameSyncOrThrow(move.from, move.to)
-  }
-
-  // bottom-up: longer paths first
-  for (const dir of [...sourceDirs].sort((a, b) => b.length - a.length)) {
-    tryRemoveEmptyDir(dir)
-  }
-}
-
-function tryRemoveEmptyDir(dir: string): void {
-  try {
-    if (readdirSyncOrThrow(dir).length === 0) rmdirSyncOrThrow(dir)
-  } catch {
-    // gone or unreadable — fine
   }
 }
 

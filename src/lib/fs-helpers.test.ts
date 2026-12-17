@@ -6,7 +6,6 @@ import {
   readdirSyncOrThrow,
   readFileSyncOrThrow,
   renameSyncOrThrow,
-  rmdirSyncOrThrow,
   writeFileSyncOrThrow,
 } from "./fs-helpers.js"
 import { createTestWorkspace } from "./test-workspace.js"
@@ -28,14 +27,6 @@ describe("success paths", () => {
     writeFileSync(join(dir, "a.txt"), "a")
     renameSyncOrThrow(join(dir, "a.txt"), join(dir, "b.txt"))
     expect(readdirSyncOrThrow(dir)).toEqual(["b.txt"])
-  })
-
-  it("removes an empty directory", () => {
-    const dir = workspace.dir("rmdir-ok")
-    const sub = join(dir, "sub")
-    mkdirSyncOrThrow(sub)
-    rmdirSyncOrThrow(sub)
-    expect(readdirSyncOrThrow(dir)).toEqual([])
   })
 })
 
@@ -86,14 +77,5 @@ describe("error paths", () => {
     expect(() =>
       writeFileSyncOrThrow(join(dir, "missing", "a.txt"), "x"),
     ).toThrow(/write file: not found/)
-  })
-
-  it("reports directory removal failures", () => {
-    const dir = workspace.dir("rmdir-fail")
-    writeFileSync(join(dir, "a.txt"), "a")
-    expect(() => rmdirSyncOrThrow(dir)).toThrow(/remove directory: failed/)
-    expect(() => rmdirSyncOrThrow(join(dir, "nope"))).toThrow(
-      /remove directory: not found/,
-    )
   })
 })

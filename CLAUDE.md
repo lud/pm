@@ -95,7 +95,6 @@ Wrappers around `node:fs` that turn filesystem errors into human-readable (and a
 | `readFileSyncOrThrow(path)`         | `readFileSync`  |
 | `writeFileSyncOrThrow(path, data)`  | `writeFileSync` |
 | `renameSyncOrThrow(from, to)`       | `renameSync`    |
-| `rmdirSyncOrThrow(path)`            | `rmdirSync`     |
 
 Other filesystem operations should follow the same pattern.
 
