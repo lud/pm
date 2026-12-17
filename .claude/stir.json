@@ -1,0 +1,19 @@
+{
+  "protected": [
+    "src/**/*.test.ts",
+    "src/lib/test-setup.ts",
+    "src/lib/test-workspace.ts",
+    "tools/pending-reporter.ts"
+  ],
+  "listTests": "npx vitest list 2>/dev/null",
+  "implementerChecks": [
+    {"name": "tests and coverage: vitest, every uncovered line excused in test-excuses.txt", "run": "excuse check --run-coverage"},
+    {"name": "types: tsc on the code, the tests and tools/", "run": "npx tsc -p tsconfig.test.json"},
+    {"name": "lint and format: biome check, no writes", "run": "biome check"},
+    {"name": "build: npm run build (tsc emit to dist/ and shebang)", "run": "npm run build"}
+  ],
+  "testWriterChecks": [
+    {"name": "types: tsc on the code, the tests and tools/", "run": "npx tsc -p tsconfig.test.json"},
+    {"name": "lint and format: biome check, no writes", "run": "biome check"}
+  ]
+}

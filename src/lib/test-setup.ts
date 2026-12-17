@@ -39,7 +39,7 @@ export type TestSetup = {
   pmCurrent?: number
   /** Extra directories to create (e.g. empty group dirs), relative to the
    * project dir. Directories containing files need no declaration. */
-  dirs?: string[]
+  dirs?: readonly string[]
   files?: Record<string, TestFileData>
 }
 

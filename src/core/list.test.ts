@@ -160,14 +160,16 @@ describe("listDocuments", () => {
     })
     expect(
       listDocuments(project, {
-        propertyFilters: [{ key: "assignee", value: "lud" }],
+        propertyFilters: [
+          { key: "assignee", value: "lud", raw: "assignee:lud" },
+        ],
       }).map((e) => e.document.id),
     ).toEqual([1, 2])
     expect(
       listDocuments(project, {
         propertyFilters: [
-          { key: "assignee", value: "lud" },
-          { key: "size", value: "large" },
+          { key: "assignee", value: "lud", raw: "assignee:lud" },
+          { key: "size", value: "large", raw: "size:large" },
         ],
       }).map((e) => e.document.id),
     ).toEqual([1])

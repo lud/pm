@@ -1,0 +1,50 @@
++++
+version = 1
+format = "lcov"
+report = "coverage/lcov.info"
+coverage_command = "npx vitest run --coverage"
++++
+
+src/commands/blocked.ts:25 650b789be1a5 Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
+src/commands/current.ts:24 650b789be1a5 Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
+src/commands/current.ts:52 650b789be1a5 Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
+src/commands/done.ts:19 650b789be1a5 Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
+src/commands/edit.ts:55 650b789be1a5 Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
+src/commands/edit.ts:99 6d8ea234549e Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
+src/commands/edit.ts:105 d5bc66504f08 Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
+src/commands/edit.ts:128-129 f227aa78a01e Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
+src/commands/info.ts:27 8a452ec16baf Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
+src/commands/init.ts:42-43 c4a30006cb2b Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
+src/commands/init.ts:78-84 1608e4b28f5d Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
+src/commands/init.ts:93-98 a321eb1b5781 Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
+src/commands/new.ts:56 650b789be1a5 Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
+src/commands/read.ts:25 650b789be1a5 Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
+src/commands/read.ts:34 650b789be1a5 Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
+src/commands/read.ts:62 0e1b41a05ece Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
+src/commands/ready.ts:20 c6756ed1464e Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
+src/commands/ready.ts:31 c6756ed1464e Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
+src/commands/show.ts:24 650b789be1a5 Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
+src/commands/status.ts:51 82cc896bb1c0 Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
+src/commands/status.ts:78 650b789be1a5 Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
+src/commands/tidy.ts:38 650b789be1a5 Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
+src/commands/tidy.ts:77 650b789be1a5 Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
+src/commands/tidy.ts:126 35fc79c18d94 Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
+src/commands/tidy.ts:135-159 6cd5f714a480 Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
+src/commands/which.ts:19 650b789be1a5 Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
+src/commands/which.ts:33 650b789be1a5 Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
+src/core/config.ts:136 c6a812ec82c4 Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
+src/core/config.ts:246 42814d0d3161 Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
+src/core/docs.ts:308 2de8462c30b9 Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
+src/core/docs.ts:512 02b73290de80 Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
+src/core/tidy.ts:232 ffd47a9ef867 Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
+src/core/tidy.ts:294-299 449d4c030a31 Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
+src/core/tidy.ts:329 5cbdaa03794e Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
+src/core/tidy.ts:370 0d44a37fb990 Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
+src/lib/cli.ts:33-38 eee1e07676e3 Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
+src/lib/frontmatter.ts:23 bacf6a8121b3 Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
+src/lib/frontmatter.ts:30 89691f795fdf Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
+src/lib/fs-helpers.ts:24-26 08e4a7af18eb Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
+src/lib/fs-helpers.ts:30-32 d2cbb22a2aaa Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
+src/lib/fs-helpers.ts:96 d1d50ab16ccd Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
+src/lib/fs-helpers.ts:111-114 25c81e2e3fbd Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly
+src/main.ts:46-50 86d6acda804b Baseline: uncovered before stir/excuse setup, to test, remove or excuse properly

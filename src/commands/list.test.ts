@@ -239,10 +239,13 @@ describe("list command", () => {
   it("filters by typed frontmatter with --is", () => {
     const filePath = join(dir, "docs/004.task.session.md")
     const content = readFileSync(filePath, "utf-8")
-    const { data, body } = parseFrontmatter(content)
+    const { data, bodyWithoutFM } = parseFrontmatter(content)
     writeFileSync(
       filePath,
-      prependFrontmatter({ ...data, priority: 2, blocked: false }, body),
+      prependFrontmatter(
+        { ...data, priority: 2, blocked: false },
+        bodyWithoutFM(),
+      ),
     )
 
     cli({ name: "pm", commands: [listCommand] }, undefined, [

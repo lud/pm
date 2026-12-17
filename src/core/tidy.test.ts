@@ -8,6 +8,7 @@ import {
   applyTidyPlan,
   buildTidyPlan,
   isNoopPlan,
+  type ParentPrompt,
   type TidyPlan,
 } from "./tidy.js"
 
@@ -243,7 +244,7 @@ describe("duplicate IDs", () => {
         "docs/002.task.child.md": { parent: 1, title: "Child", status: "new" },
       },
     })
-    const prompt = vi.fn(async (_child, candidates) => {
+    const prompt = vi.fn<ParentPrompt>(async (_child, candidates) => {
       return (
         candidates.find((c) => c.kind === "doc" && c.slug === "beta") ?? null
       )
