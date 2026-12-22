@@ -4,3 +4,4 @@ dist/
 /coverage/
 .stir/
 .coverage.lock
+/tmp/

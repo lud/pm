@@ -25,7 +25,10 @@ test-coverage:
   npx vitest run --coverage
 
 release bump: check
-  npx tsx tools/release.ts {{bump}}
+  release-this {{bump}}
+
+push-release:
+  release-this --push
 
 _git_status:
   git status

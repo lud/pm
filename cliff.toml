@@ -17,6 +17,9 @@ body = """
 {% else %}\
     ## [unreleased]
 {% endif %}\
+{% if message and message is not matching("^(new version |[Rr]elease )?v?[0-9]+[.][0-9]+[.][0-9]+[^ ]*[[:space:]]*$") %}
+{{ message }}
+{% endif %}\
 {% for group, commits in commits | group_by(attribute="group") %}
     ### {{ group | striptags | trim | upper_first }}
     {% for commit in commits %}
@@ -75,6 +78,7 @@ commit_parsers = [
   { message = "^test", group = "<!-- 6 -->🧪 Testing" },
   { message = "^\\(.*\\)$", skip = true },
   { message = "^chore\\(release\\): prepare for", skip = true },
+  { message = "^chore\\(release\\): new version", skip = true },
   { message = "^chore\\(deps.*\\)", skip = true },
   { message = "^chore\\(pr\\)", skip = true },
   { message = "^chore\\(pull\\)", skip = true },
