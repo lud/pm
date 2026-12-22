@@ -16,6 +16,7 @@ import { statusCommand } from "./commands/status.js"
 import { tidyCommand } from "./commands/tidy.js"
 import { whichCommand } from "./commands/which.js"
 import { abortError } from "./lib/cli.js"
+import { refuseSurplusArguments } from "./lib/strict-arguments.js"
 
 const packageJson = JSON.parse(
   readFileSync(new URL("../package.json", import.meta.url), "utf8"),
@@ -24,6 +25,7 @@ const packageJson = JSON.parse(
 const argv = cli({
   name: "pm",
   version: packageJson.version,
+  strictFlags: true,
   commands: [
     newCommand,
     listCommand,
@@ -40,7 +42,7 @@ const argv = cli({
     initCommand,
     whichCommand,
     infoCommand,
-  ],
+  ].map(refuseSurplusArguments),
 })
 if (argv.command === undefined) {
   if (argv._[0]) {

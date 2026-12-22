@@ -107,7 +107,8 @@ document with `pm done` clears it.
 
 ## Commands
 
-Run any command with `--help` for full usage details.
+Run any command with `--help` for full usage details. Unknown options and
+unexpected arguments are errors.
 
 ```bash
 pm info                    # Types, their descriptions and guides, statuses, directory
@@ -116,7 +117,7 @@ pm list                    # Active documents (default: not done, not blocked)
 pm list --type <t>         # Filter by type name or tag
 pm list --done             # Done documents only
 pm list --blocked          # Blocked documents only
-pm list --all-statuses     # Everything
+pm list --all              # Everything
 pm list --parent <id>      # Direct children of a document or group
 pm list --status <s>       # Exact status (any category)
 pm list --is key:value     # Filter by frontmatter property

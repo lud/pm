@@ -100,7 +100,7 @@ describe("listDocuments", () => {
     const blocked = listDocuments(project, { blocked: true })
     expect(blocked.map((e) => e.document.id)).toEqual([5])
 
-    const all = listDocuments(project, { allStatuses: true })
+    const all = listDocuments(project, { all: true })
     expect(all.map((e) => e.document.id)).toEqual([1, 2, 3, 4, 5, 6, 11])
   })
 
@@ -124,7 +124,7 @@ describe("listDocuments", () => {
   it("filters direct children of a doc or a group", () => {
     const { project } = setupCorpus()
     expect(
-      listDocuments(project, { parentId: 1, allStatuses: true }).map(
+      listDocuments(project, { parentId: 1, all: true }).map(
         (e) => e.document.id,
       ),
     ).toEqual([2, 3])

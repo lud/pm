@@ -127,17 +127,6 @@ describe("list command", () => {
     expect(lines.some((l) => l.includes("Session store"))).toBe(false)
   })
 
-  it("lists all documents with --allStatuses", () => {
-    cli({ name: "pm", commands: [listCommand] }, undefined, [
-      "list",
-      "--allStatuses",
-    ])
-    const lines = infoLines()
-    expect(lines.some((l) => l.includes("Add JWT middleware"))).toBe(true)
-    expect(lines.some((l) => l.includes("Stuck task"))).toBe(true)
-    expect(lines.some((l) => l.includes("Session store"))).toBe(true)
-  })
-
   it("filters by type name with --type", () => {
     cli({ name: "pm", commands: [listCommand] }, undefined, [
       "list",
@@ -251,7 +240,7 @@ describe("list command", () => {
       "priority:2",
       "--is",
       "blocked:false",
-      "-S",
+      "--all",
     ])
 
     const lines = infoLines()

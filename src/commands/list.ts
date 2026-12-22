@@ -29,10 +29,10 @@ export const listCommand = command(
         description: "Show blocked documents only",
         default: false,
       },
-      allStatuses: {
+      all: {
         type: Boolean,
-        alias: "S",
-        description: "Show all documents regardless of status",
+        alias: "a",
+        description: "Show everything",
         default: false,
       },
       status: {
@@ -74,7 +74,7 @@ export const listCommand = command(
 
       if (argv.flags.done) options.done = true
       if (argv.flags.blocked) options.blocked = true
-      if (argv.flags.allStatuses) options.allStatuses = true
+      if (argv.flags.all) options.all = true
 
       const entries = listDocuments(project, options)
 

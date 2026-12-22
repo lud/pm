@@ -34,7 +34,7 @@ export type ListOptions = {
   propertyFilters?: PropertyFlag[]
   done?: boolean
   blocked?: boolean
-  allStatuses?: boolean
+  all?: boolean
 }
 
 export type StatusCount = {
@@ -91,7 +91,7 @@ export function classifyStatus(
  *   (it may match undeclared tags directly).
  * - `parentId` keeps docs whose parent ref resolves to that ID.
  * - Default status filter: active only; `done`/`blocked` select those
- *   categories; `allStatuses` disables the filter. `status` matches the
+ *   categories; `all` disables the filter. `status` matches the
  *   exact string.
  * - `propertyFilters` require exact frontmatter equality on every flag.
  */
@@ -140,7 +140,7 @@ export function listDocuments(
         if (category !== "done") continue
       } else if (options.blocked) {
         if (category !== "blocked") continue
-      } else if (!options.allStatuses) {
+      } else if (!options.all) {
         if (category !== "active") continue
       }
     }

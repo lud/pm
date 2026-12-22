@@ -8,13 +8,14 @@ import { loadProjectOrAbort } from "./load-project.js"
 export const whichCommand = command(
   {
     name: "which",
+    parameters: ["[id...]"],
   },
   (argv) => {
     const cwd = process.cwd()
 
     const project = loadProjectOrAbort(cwd)
 
-    const ids = argv._ as string[]
+    const ids = argv._.id as string[]
 
     if (ids.length === 0) {
       cli.info(project.projectDir)
