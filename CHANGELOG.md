@@ -2,6 +2,47 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.16.0] - 2026-12-22
+
+### 🚀 Features
+
+- *(cli)* [**breaking**] Reject unknown options and unexpected arguments, add pm list --all
+
+### 🐛 Bug Fixes
+
+- Report pm status errors without a stack trace
+- Keep directories that have an ID in pm tidy
+
+### 💼 Other
+
+- Replace quick-feature skill with idea capture in pm-guide
+- Record answered decisions in specs before acting on them
+
+### 🚜 Refactor
+
+- Remove dead code found by coverage excuses
+- Share project loading across commands
+
+### 📚 Documentation
+
+- Replace graveyard mitigation with backlog spec
+- *(skills)* Reworded skills description
+- *(skills)* Trigger pm-guide on pm work, not on pm.json presence
+
+### 🧪 Testing
+
+- Cover command error paths
+- Cover untested command output
+- Cover interactive prompts of init and tidy
+- Cover untested core branches
+- Cover untested lib branches
+- Cover the argv dispatch of main
+
+### ⚙️ Miscellaneous Tasks
+
+- Set up stir and excuse
+- Serialize coverage runs with flock
+
 ## [0.15.0] - 2026-12-02
 
 ### 🚀 Features
